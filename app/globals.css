@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@400;700&display=swap');
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef3f1; color: #14261f; font: 16px/1.6 Anuphan, sans-serif; }
+main { max-width: 480px; margin: auto; padding: 20px; }
+h1 { font-size: 1.25rem; margin: 0; }
+.dist { font-size: 2.25rem; font-weight: 700; color: #9a3412; margin: 8px 0 0; }
+.dist.in { color: #0b6e4f; }
+.map { height: 300px; margin: 12px 0; }
+.me { width: 18px; height: 18px; border-radius: 50%; background: #1d4ed8; border: 3px solid #fff; }
+label { display: block; margin-bottom: 8px; }
+input, button { display: block; width: 100%; padding: 12px; font: inherit; border-radius: 6px; border: 1px solid #7c918a; }
+button { background: #0b6e4f; color: #fff; font-weight: 700; margin-top: 16px; }
+button:disabled { background: #9aaba5; }
