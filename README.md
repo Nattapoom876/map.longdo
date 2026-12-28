@@ -6,12 +6,13 @@
 - ครู/ผู้ดูแล: ดาวน์โหลดรายงาน CSV
 
 การทำงาน
-    มือถือ (GPS + Longdo Map) -> /api/checkin (Vercel) -> Redis (Upstash)
+    มือถือ (GPS + Longdo Map) -> /api/checkin (Vercel) -> แรมของ Vercel
     ตรวจตามลำดับ: ข้อมูลครบ -> ระยะ <= 50 ม. -> ความแม่นยำ <= 50 ม. -> PIN -> ยังไม่เช็คในวันนั้น
 
-ข้อมูล (Redis): students = รหัส -> ชื่อ, PIN ที่เข้ารหัส | att:วันที่ = รหัส -> เวลา, พิกัด, ระยะ
+ข้อมูลอยู่ในแรมชั่วคราว ใช้สำหรับสาธิตเท่านั้น
 
 ข้อจำกัด
+- ประวัติเช็คชื่ออาจหายได้ทุกเมื่อ และรายงานอาจไม่ครบ
 - แอปปลอม GPS หรือการส่งคำขอเองสามารถหลอกระบบได้ การตรวจที่เซิร์ฟเวอร์กันไม่ได้
   ถ้าต้องการเข้มขึ้น ให้เพิ่ม QR เปลี่ยนตามเวลา ณ จุดเช็คชื่อ
 - เพื่อนที่รู้ PIN เช็คแทนกันได้
@@ -27,12 +28,10 @@
        git remote add origin https://github.com/USERNAME/college-checkin.git
        git push -u origin main
 3. Vercel: Add New > Project > เลือก repository
-4. ฐานข้อมูล: ในโปรเจกต์ Vercel แท็บ Storage เพิ่ม Upstash for Redis แล้วเชื่อมกับโปรเจกต์
-   ตรวจว่ามี KV_REST_API_URL และ KV_REST_API_TOKEN และปิด eviction เพื่อไม่ให้ข้อมูลถูกลบเอง
+4. รายชื่อนักศึกษา: ตั้งตัวแปร STUDENTS เช่น 66001:สมชาย ใจดี:482913;66002:สมหญิง ดีใจ:715204
 5. ใส่ Environment Variables ตาม .env.example (พิกัดดูได้จาก map.longdo.com) แล้ว Redeploy
 
 ทดสอบในเครื่อง: คัดลอก .env.example เป็น .env.local แล้วรัน npm install && npm run dev
 
 รายงาน: https://โดเมนของคุณ/api/report (ผู้ใช้ admin, รหัสตาม ADMIN_PASSWORD)
 
-เพิ่มนักศึกษา: https://โดเมนของคุณ/api/students (เข้าสู่ระบบแบบเดียวกับรายงาน)
