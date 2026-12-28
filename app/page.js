@@ -7,7 +7,7 @@ export default function Home() {
   const [pos, setPos] = useState(null);
   const [gpsError, setGpsError] = useState('');
   const [id, setId] = useState('');
-  const [pin, setPin] = useState('');
+  const [name, setName] = useState('');
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -42,7 +42,7 @@ export default function Home() {
       const res = await fetch('/api/checkin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id, pin, ...pos }),
+        body: JSON.stringify({ id, name, ...pos }),
       });
       setMsg((await res.json()).message);
     } catch {
@@ -62,10 +62,10 @@ export default function Home() {
       <label>รหัสนักศึกษา
         <input value={id} onChange={(e) => setId(e.target.value)} inputMode="numeric" />
       </label>
-      <label>PIN
-        <input type="password" value={pin} onChange={(e) => setPin(e.target.value)} inputMode="numeric" />
+      <label>ชื่อ-สกุล
+        <input value={name} onChange={(e) => setName(e.target.value)} />
       </label>
-      <button onClick={checkIn} disabled={!ok || !id || !pin || busy}>
+      <button onClick={checkIn} disabled={!ok || !id.trim() || !name.trim() || busy}>
         {busy ? 'กำลังเช็คชื่อ…' : 'เช็คชื่อ'}
       </button>
       <p aria-live="polite">{msg}</p>
